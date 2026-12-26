@@ -5,6 +5,10 @@ which five separate errors produced a confident and wrong answer. The code is
 unremarkable on purpose. What matters is that every rule can be pointed at a
 test that fails if the rule changes.
 
+**What it is for, in one line:** a measurement instrument for testing whether a
+strategy beats an index fund. It is not a trading system. It has no execution
+path and no broker connection, and nothing in it can place an order.
+
 No market data is included in this repository. You fetch your own (see below).
 
 ## What this is
@@ -46,6 +50,13 @@ Be clear about the limits before using any number that comes out of it.
 
 ## The five bugs, and the tests that guard them
 
+These five tests are not coverage. They are scars. Every one of them exists
+because a number was reported on 26 December 2026 and was later found to be
+wrong, and each test is written so that the same mistake cannot come back
+quietly. A test that cannot name the wrong number it would have caught does not
+belong in this file. When you add a rule to the strategy, add its scar at the
+same time, not afterwards.
+
 Each of these shipped, and each produced a number that was reported before it
 was caught. They are the reason this repository exists.
 
@@ -82,10 +93,12 @@ respect their terms.
 python3 scripts/fetch_bhavcopy.py --from 2024-01-01 --to 2024-12-31 --out data/
 ```
 
-The loader handles both the unified format (2024 onward) and the older
-ISIN-bearing format, and keeps only the EQ series. Watch the column that means
-"traded value": it moved when the format changed, and reading the wrong column
-silently changes every universe ranking downstream. That was one of the five.
+The parser you write for these files handles two formats: the unified one
+(2024 onward) and the older ISIN-bearing one. Watch the column that means
+"traded value". It moved when the format changed, and reading the wrong column
+silently changes every universe ranking downstream. That fault was found on the
+same day as the five above and has no guard test here, because the parsing
+lived outside this repository.
 
 ## A worked example
 
