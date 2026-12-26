@@ -1,0 +1,49 @@
+name: daily-manifest
+
+on:
+  schedule:
+    # 19:00 IST on weekdays. GitHub runs cron in UTC and can start a few
+    # minutes late under load, which does not matter for this job.
+    - cron: "30 13 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-manifest
+  cancel-in-progress: false
+
+jobs:
+  manifest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      # Exit code is 0 even when NSE refuses the request: a blocked archive
+      # shows up as error rows in the manifest, not as a red build nobody
+      # reads. The script makes one attempt per URL shape and does not retry.
+      - name: Record today's bhavcopy checksum
+        run: python scripts/daily_manifest.py
+
+      # Only the manifest is committed. The archive itself is hashed in memory
+      # and never written to the runner, so nothing of NSE's is redistributed.
+      - name: Commit the manifest if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/manifest.csv
+          if git diff --cached --quiet; then
+            echo "manifest unchanged, nothing to commit"
+            exit 0
+          fi
+          git commit -m "manifest: $(TZ=Asia/Kolkata date +%F)"
+          git push
