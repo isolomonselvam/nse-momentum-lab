@@ -112,22 +112,28 @@ round trip, point-in-time liquidity universe:
 | Top 10, 6-month lookback, per-stock filter only | 0.35% | -47.2% |
 | Equal-weight baseline, no filters of any kind | 7.85% | -40.8% |
 
-So the strategy lands **4.6 to 7.5 points a year behind the fund**, depending on
-which basket, with drawdowns of 35 to 47 per cent against the fund's 30, and
-52 per cent at worst on the independent reproduction's alternative
-corporate-action treatment. The
-equal-weight baseline, which was the old bar and which we spent a day defending,
-is itself 4 to 6 points behind the fund.
+The table above is one implementation, on the 2016 to 2025 window, and it is
+not the last word. A second build of the same rules, on the 2017 to 2025
+window, put the sleeve at 10.71% a year with a 47.3% drawdown. A third put it
+at 6.2 to 9.1%. Three implementations of one rule set, spread over four points
+of return, and the gap between them is not something we closed.
 
-Nothing here clears an index fund. The closest anything came was the rules as
-written, with neither filter: an independent rebuild puts that about one point a
-year behind the fund, with a much worse drawdown. It is also the version we
-never actually ran, which is the fifth correction.
+So the strategy lands **roughly 3 to 7.5 points a year behind the fund**,
+depending on basket and on implementation, and the implementations disagree at
+that level. The direction does not: nothing here clears an index fund in any
+build. Maximum drawdowns ran 43 to 47 per cent across the baskets, against the
+fund's 30. The equal-weight baseline, which was the old bar and which we spent
+a day defending, is itself about 5.6 points behind the fund.
+
+The closest anything came was the rules as written, with neither filter: one
+independent rebuild put that about a point a year behind the fund, with a much
+worse drawdown. It is also the version we never actually ran, which is the
+fifth correction.
 
 Two caveats that apply to every number above. Dividends are not adjusted, so
 both the strategy and the fund are understated by roughly the dividend yield;
 the comparison holds, the absolute returns are low on both sides. And a
-backtest is not an edge: these are 119 monthly decisions on one market over one
+backtest is not an edge: these are monthly decisions on one market over one
 decade, which is a small sample of the situations that can happen.
 
 Nothing in this desk was ever bought. Rs 0 of real money, no broker, no F&O,
@@ -137,7 +143,9 @@ started.
 ## What was rejected, and why
 
 This is the section most likely to save someone a month, so it is the one worth
-keeping current.
+keeping current. The figures in it come from the 2016 to 2025 run whose levels
+the later rebuilds did not reproduce; what survived is the ordering of the
+variants, not their absolute returns.
 
 - **Momentum with a trend overlay** (both filters). 4.69% a year, -45.1%
   drawdown, about 9 points behind the fund. The overlay cost return without
